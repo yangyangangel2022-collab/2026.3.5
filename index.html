@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>AI每日情报 · 2026.03.05</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#0a0c14;--surface1:#111420;--surface2:#171b2d;--border:rgba(255,255,255,0.07);--text:#e4e8f5;--text-muted:#6b728e;--blue:#60a5fa;--deep-blue:#3b82f6;--green:#22c55e;--teal:#2dd4bf;--sky:#38bdf8;--purple:#a78bfa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;min-height:100vh}
+.header{text-align:center;padding:48px 20px 32px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(96,165,250,0.04) 0%,transparent 100%)}
+.header-badge{font-size:10px;color:var(--blue);border:1px solid rgba(96,165,250,0.4);border-radius:24px;padding:5px 14px;display:inline-block;text-transform:uppercase;letter-spacing:2px;margin-bottom:18px;font-family:'JetBrains Mono',monospace}
+.gradient-text{background:linear-gradient(90deg,#667eea,#764ba2,#a78bfa,#60a5fa,#3b82f6,#667eea);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientFlow 8s linear infinite;font-size:3.2rem;font-weight:700;letter-spacing:-1px}
+@keyframes gradientFlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.header-meta{font-size:15px;color:#a5b4fc;display:flex;gap:20px;justify-content:center;margin-top:14px;font-family:'JetBrains Mono',monospace}
+.container{max-width:900px;margin:0 auto;padding:24px 20px}
+.section{margin-bottom:24px;background:var(--surface1);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.section-toggle{padding:18px 22px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.section-header{display:flex;align-items:center;gap:14px}
+.section-icon{font-size:28px;line-height:1}
+.section-label{font-size:11px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;opacity:0.5;margin-bottom:2px}
+.section-title{font-size:22px;font-weight:700;color:#fff}
+.section-right{display:flex;align-items:center;gap:10px}
+.section-body{padding:0 22px 28px;display:none}
+.section.open .section-body{display:block}
+.count-pill{font-size:11px;font-family:'JetBrains Mono',monospace;border-radius:20px;padding:2px 9px;border:1px solid}
+.chevron{color:var(--text-muted);font-size:18px;transition:transform 0.3s}
+.section.open .chevron{transform:rotate(180deg)}
+.news-item{margin-bottom:32px;padding-bottom:24px;padding-left:20px;border-bottom:1px solid rgba(255,255,255,0.05);border-left:4px solid}
+.news-item:last-child{border-bottom:none;margin-bottom:0}
+.news-header{display:flex;align-items:flex-start;gap:10px;margin-top:22px;margin-bottom:12px;flex-wrap:wrap}
+.score-badge{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;color:#fbbf24;white-space:nowrap;flex-shrink:0;margin-top:2px}
+.news-title{font-size:16px;font-weight:600;color:#fff;line-height:1.4;flex:1}
+.news-title a{color:inherit;text-decoration:none}
+.news-title a:hover{text-decoration:underline;opacity:0.9}
+.source-tag{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--text-muted);margin-bottom:14px}
+.fact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:14px;width:100%;overflow:hidden}
+.fact-col{padding:0;min-width:0;overflow:hidden;max-width:100%}
+.fact-col h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;opacity:0.8}
+.fact-col p{font-size:15px;line-height:1.8;color:#d4d8e8;word-break:break-word;overflow-wrap:anywhere}
+.meta-card{background:var(--surface2);border-radius:12px;padding:16px 18px;margin-top:18px;border-left:3px solid var(--purple)}
+.meta-card h4{font-size:11px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:1px;color:var(--purple);margin-bottom:10px}
+.meta-card ul{padding-left:18px}
+.meta-card ul li{font-size:14px;line-height:1.7;color:#d4d8e8;margin-bottom:7px}
+.meta-card p{font-size:14px;color:#d4d8e8;line-height:1.8;margin-bottom:8px}
+.meta-card p:last-child{margin-bottom:0}
+.expand-btn{background:none;border:1px solid rgba(255,255,255,0.1);color:var(--text-muted);font-size:12px;font-family:'JetBrains Mono',monospace;border-radius:6px;padding:4px 10px;cursor:pointer;margin-right:8px;margin-top:10px;transition:all 0.2s}
+.expand-btn:hover{background:rgba(255,255,255,0.06);color:var(--text)}
+.startup-card,.stock-card{margin-top:10px;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.7;display:none}
+.startup-card{border:2px solid rgba(96,165,250,0.4);background:rgba(96,165,250,0.05)}
+.stock-card{border:2px solid rgba(34,197,94,0.4);background:rgba(34,197,94,0.05)}
+.startup-card.show,.stock-card.show{display:block}
+.startup-card strong,.stock-card strong{display:block;font-size:12px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.startup-card strong{color:var(--blue)}
+.stock-card strong{color:var(--green)}
+.stock-score-item{font-size:13px;margin-bottom:4px}
+.stats-footer{max-width:900px;margin:0 auto;padding:0 20px 60px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:28px 16px 20px;text-align:center}
+.stat-number{font-size:48px;font-weight:700;color:var(--blue);line-height:1;margin-bottom:12px;font-family:'JetBrains Mono',monospace}
+.stat-label{font-size:13px;color:var(--text-muted);letter-spacing:0.5px}
+.footer-credit{text-align:center;font-size:13px;color:var(--text-muted);padding:16px 0;border-top:1px solid var(--border);letter-spacing:0.5px}
+@media(max-width:860px){.stats-grid{grid-template-columns:repeat(2,1fr)}.fact-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){body{font-size:14px}.header{padding:32px 16px 22px}.gradient-text{font-size:2rem}.header-meta{font-size:12px;gap:14px}.container{padding:16px 12px 20px}.stats-footer{padding:0 12px 40px}.stats-grid{gap:10px}.stat-card{padding:20px 10px 16px;border-radius:10px}.stat-number{font-size:36px}.section{margin-bottom:14px;border-radius:10px}.section-body{padding:0 14px 20px}.section-toggle{padding:14px 16px}.section-icon{font-size:22px}.section-title{font-size:18px}.news-item{padding-left:12px;margin-bottom:28px}.news-title{font-size:15px}.fact-grid{grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.fact-col h4{font-size:11px}.fact-col p{font-size:13px}}
+@media(max-width:420px){.fact-grid{grid-template-columns:1fr;gap:12px}.stats-grid{grid-template-columns:repeat(2,1fr)}.stat-number{font-size:32px}}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="header-badge">LIVE · AI INTELLIGENCE DAILY</div>
+  <h1><span class="gradient-text">AI每日情报</span></h1>
+  <div class="header-meta"><span>2026.03.05</span><span>实时抓取</span><span>50+ 信源</span></div>
+</header>
+
+<div class="container">
+
+<!-- ===== 元洞察 ===== -->
+<div class="section open" id="sec-meta">
+  <div class="section-toggle" onclick="toggle('sec-meta')">
+    <div class="section-header">
+      <span class="section-icon">💡</span>
+      <div>
+        <div class="section-label" style="color:#a78bfa">META_INSIGHT</div>
+        <div class="section-title">元洞察</div>
+      </div>
+    </div>
+    <div class="section-right">
+      <span class="count-pill" style="color:#a78bfa;border-color:rgba(167,139,250,0.4)">AI生成</span>
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="meta-card">
+      <h4>📊 今日趋势扫描</h4>
+      <ul>
+        <li><strong>模型迭代加速，端侧部署破局：</strong>OpenAI发布GPT-5.3 Instant、Google推出Gemini 3.1 Flash-Lite，同日高通将20亿参数塞入可穿戴胸针——"云端智能向端侧迁移"正在成为产品现实。</li>
+        <li><strong>AI与数学融合进入新阶段：</strong>Math.Inc的Gauss AI在5天内独立完成菲尔兹奖级别球堆积数学证明的形式化验证，AI从"辅助推导"升级为"主动证明"，数学研究范式迎来分水岭。</li>
+        <li><strong>Anthropic-五角大楼裂痕深化：</strong>Anthropic正式拒绝美国国防部AI部署要求，拒绝大规模监控公民及自主致命武器应用，将深刻影响AI公司的政府合规策略。</li>
+        <li><strong>中国AI硬件竞赛升温：</strong>苹果AI性能暴涨8倍、阿里千问AI眼镜正式发售，2026年成为AI硬件元年的信号日益清晰。</li>
+      </ul>
+    </div>
+    <div class="meta-card">
+      <h4>🔗 跨板块关联</h4>
+      <ul>
+        <li><strong>技术→产品→硬件链：</strong>GPT-5.3 Instant（模型压缩）→ 高通20亿参数胸针（端侧部署）→ 苹果/阿里AI硬件爆发——模型轻量化直接驱动可穿戴AI产品落地，形成完整闭环。</li>
+        <li><strong>政策→竞争格局链：</strong>Anthropic拒绝五角大楼 → 可能被政府采购排除 → 为OpenAI（已与国防部签约）创造政府市场独占机会，倒逼Anthropic加速商业化转型。</li>
+        <li><strong>开源→基础设施链：</strong>Claude Code登顶GitHub → 开发者工具生态扩张 → Railway等AI原生基础设施需求暴增，形成"代码生成→部署加速"正向飞轮。</li>
+      </ul>
+    </div>
+    <div class="meta-card">
+      <h4>🚀 创业方向建议</h4>
+      <ul>
+        <li><strong>短期（0-6月）：</strong>切入AI形式化验证工具链——针对金融合规、法律合同、代码安全等高价值场景，Gauss验证了技术可行性，市场尚未被占领。</li>
+        <li><strong>中期（6-18月）：</strong>构建端侧AI应用平台——高通/苹果的端侧算力升级将催生大量离线/低延迟AI应用需求（医疗、工业、隐私场景），提前布局边缘AI SDK。</li>
+        <li><strong>长期（18月+）：</strong>押注"AI+科学研究"基础设施——针对材料科学、药物发现、物理仿真的AI辅助研究平台将产生数十亿美元市场。</li>
+      </ul>
+    </div>
+    <div class="meta-card">
+      <h4>⚠️ 风险预警</h4>
+      <ul>
+        <li><strong>AI政企关系风险：</strong>Anthropic被标记为"供应链风险"预示美国政府将对不配合军事需求的AI公司实施采购限制，创业公司应明确自身政策立场以避免陷入政治风险。</li>
+        <li><strong>人才流失预警：</strong>阿里千问负责人林俊旸离职，中国顶级AI人才向创业流动趋势持续，大厂AI团队稳定性存在隐患，可能影响产品进度。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 行业动态 ===== -->
+<div class="section" id="sec-industry">
+  <div class="section-toggle" onclick="toggle('sec-industry')">
+    <div class="section-header">
+      <span class="section-icon">📡</span>
+      <div>
+        <div class="section-label" style="color:#60a5fa">INDUSTRY</div>
+        <div class="section-title">行业动态</div>
+      </div>
+    </div>
+    <div class="section-right">
+      <span class="count-pill" style="color:#60a5fa;border-color:rgba(96,165,250,0.4)">2 篇</span>
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="news-item" style="border-left-color:#60a5fa">
+      <div class="news-header">
+        <span class="score-badge">9.0分</span>
+        <div class="news-title"><a href="https://www.technologyreview.com/2026/03/04/1133942/the-download-earths-rumblings-and-ai-for-strikes-on-iran/" target="_blank">Anthropic正式拒绝五角大楼：不接受大规模监控公民，不接受自主致命武器应用</a></div>
+      </div>
+      <div class="source-tag">MIT Technology Review · 2026.03.04 (持续事件 02.27起)</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#60a5fa">What</h4>
+          <p>Anthropic正式拒绝美国国防部提出的AI使用条款，明确不接受将AI用于大规模监控美国公民和自主致命武器系统。双方谈判"几乎毫无进展"，特朗普政府随后将Anthropic标记为"供应链风险"。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#60a5fa">How</h4>
+          <p>Anthropic CEO Dario Amodei坚持AI安全使用底线，拒绝修改服务条款。公司表示政府的采购排除举动"法律上站不住脚"，暗示将通过法律途径维权。OpenAI已与国防部签约，形成鲜明对比。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#60a5fa">Why</h4>
+          <p>这是AI公司首次公开与美国军方发生系统性价值观冲突。事件结果将为整个行业的军事合规边界划定先例，也决定了Anthropic能否继续在政府市场保持地位。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#60a5fa">影响与行动</h4>
+          <p>AI创业公司应尽早明确自身的军事/政府使用条款立场。若从事B2G业务，需在合规框架内提前做好政策风险预案。OpenAI的政府市场地位将因此得到强化。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'startup-anthr')">💡 创业灵感</button>
+      <div class="startup-card" id="startup-anthr">
+        <strong>💡 创业灵感</strong>
+        做什么：为AI公司提供"政府合规即服务"——帮助AI创业公司设计符合各国政府要求的使用条款和技术隔离方案。<br>
+        切入点：军事/情报机构AI采购合规审查、AI使用条款自动化生成与合规风险评估。<br>
+        为什么现在：Anthropic事件标志着AI与政府关系进入博弈阶段，合规咨询需求激增。
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'stock-anthr')">📈 股票联动</button>
+      <div class="stock-card" id="stock-anthr">
+        <strong>📈 A股强关联标的</strong>
+        <p>寒武纪(688256) 综合分4.2分🔴</p>
+        <p class="stock-score-item">• Logic(逻辑链): 4/5 - Anthropic退出美国政府市场，国产AI在政采中机会扩大，寒武纪直接受益</p>
+        <p class="stock-score-item">• Timing(时效): 3/5 - 事件持续发酵，市场反应尚未充分定价</p>
+        <p class="stock-score-item">• Certainty(确定性): 4/5 - 中美AI供应链脱钩趋势确定</p>
+        <p class="stock-score-item">• Position(地位): 4/5 - 国产AI芯片核心龙头</p>
+        <p class="stock-score-item">• Linkage(关联度): 4/5 - 与美国政策直接相关</p>
+        <p style="margin-top:8px">投资逻辑：美国AI公司与政府关系恶化→政府加速AI国产化替代→寒武纪订单增长可期。短期催化剂为国内AI采购政策加码，中期逻辑为AI基础设施自主可控。</p>
+      </div>
+    </div>
+
+    <div class="news-item" style="border-left-color:#60a5fa">
+      <div class="news-header">
+        <span class="score-badge">8.5分</span>
+        <div class="news-title"><a href="https://www.qbitai.com/2026/03/383842.html" target="_blank">阿里千问大模型负责人林俊旸（32岁）官宣离职，组织架构随之调整</a></div>
+      </div>
+      <div class="source-tag">量子位 · 2026.03.04</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#60a5fa">What</h4>
+          <p>阿里巴巴旗下千问（Qwen）大模型负责人林俊旸正式宣布离职，阿里AI团队随之进行组织架构调整。林俊旸是千问系列模型的核心推动者，千问已成为开源社区最受欢迎的模型家族之一。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#60a5fa">How</h4>
+          <p>林俊旸在社交媒体发文告别，未披露具体去向。阿里方面同步调整千问团队架构，具体变动细节尚未公开。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#60a5fa">Why</h4>
+          <p>中国顶级AI人才出走大厂趋势持续。核心负责人离职可能影响千问后续模型迭代节奏和开源社区运营，也可能意味着更多竞争性新项目涌现。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#60a5fa">影响与行动</h4>
+          <p>关注千问后续版本迭代进度是否出现延迟。林俊旸的下一步动向可能提前揭示中国AI赛道的新机会，值得持续跟踪。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'stock-qwen')">📈 股票联动</button>
+      <div class="stock-card" id="stock-qwen">
+        <strong>📈 A股强关联标的</strong>
+        <p>阿里巴巴-SW(09988.HK) 综合分3.1分🟡</p>
+        <p class="stock-score-item">• Logic(逻辑链): 3/5 - 核心负责人离职对千问竞争力有短期负面影响</p>
+        <p class="stock-score-item">• Timing(时效): 3/5 - 信息刚刚披露，尚未充分定价</p>
+        <p class="stock-score-item">• Certainty(确定性): 3/5 - 架构调整后续影响不确定</p>
+        <p class="stock-score-item">• Position(地位): 4/5 - 千问是阿里AI战略核心</p>
+        <p class="stock-score-item">• Linkage(关联度): 3/5 - 间接影响</p>
+        <p style="margin-top:8px">投资逻辑：短期负面情绪，但千问开源生态已建立护城河，人才离职影响可能被高估。中期观察继任者能力和模型迭代速度。</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== 投资融资 ===== -->
+<div class="section" id="sec-investment">
+  <div class="section-toggle" onclick="toggle('sec-investment')">
+    <div class="section-header">
+      <span class="section-icon">💰</span>
+      <div>
+        <div class="section-label" style="color:#3b82f6">INVESTMENT</div>
+        <div class="section-title">投资融资</div>
+      </div>
+    </div>
+    <div class="section-right">
+      <span class="count-pill" style="color:#3b82f6;border-color:rgba(59,130,246,0.4)">1 篇</span>
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="news-item" style="border-left-color:#3b82f6">
+      <div class="news-header">
+        <span class="score-badge">8.5分</span>
+        <div class="news-title"><a href="https://venturebeat.com/ai/railway-raises-100-million/" target="_blank">AI原生云平台Railway完成1亿美元B轮融资：30人团队月处理1000万次部署，颠覆传统云</a></div>
+      </div>
+      <div class="source-tag">VentureBeat · 2026.03.03</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#3b82f6">What</h4>
+          <p>云部署平台Railway完成由TQ Ventures领投的1亿美元B轮融资。公司仅30名员工，月处理超1000万次部署，处理逾1万亿次请求，31%的财富500强企业使用其服务，部署速度低于1秒。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#3b82f6">How</h4>
+          <p>Railway自建数据中心，通过全栈控制实现亚秒级部署，成本比传统云低50%以上。2024年发布MCP服务器，支持AI Agent直接调用部署接口，实现"agentic速度"的基础设施。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#3b82f6">Why</h4>
+          <p>AI代码生成工具（Claude Code/Cursor）的爆发使"秒级代码→分钟级部署"成为关键瓶颈，Railway解决了AI时代开发流程的核心痛点。年收入增长3.5倍，月增15%，已默认盈利。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#3b82f6">影响与行动</h4>
+          <p>AI原生基础设施赛道已成投资热点。正在做AI应用或工具开发的团队，优先考虑Railway类平台以降低基础设施成本和开发摩擦。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'startup-railway')">💡 创业灵感</button>
+      <div class="startup-card" id="startup-railway">
+        <strong>💡 创业灵感</strong>
+        做什么：面向中国市场的AI原生云平台——类Railway极简部署体验，但深度针对国内合规（信创、等保）和AI特定需求（模型推理优化、向量数据库托管）定制。<br>
+        切入点：服务中小AI创业公司和独立开发者，提供按秒计费、无空闲浪费的模型推理托管。<br>
+        为什么现在：Railway验证了"AI时代开发者愿为极致简单的部署体验付溢价"，国内市场类似需求迫切但无强竞争者。
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== 技术突破 ===== -->
+<div class="section" id="sec-breakthrough">
+  <div class="section-toggle" onclick="toggle('sec-breakthrough')">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <div>
+        <div class="section-label" style="color:#22c55e">BREAKTHROUGH</div>
+        <div class="section-title">技术突破</div>
+      </div>
+    </div>
+    <div class="section-right">
+      <span class="count-pill" style="color:#22c55e;border-color:rgba(34,197,94,0.4)">3 篇</span>
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="news-item" style="border-left-color:#22c55e">
+      <div class="news-header">
+        <span class="score-badge">9.5分</span>
+        <div class="news-title"><a href="https://spectrum.ieee.org/ai-proof-verification" target="_blank">AI Agent 5天独立完成菲尔兹奖级球堆积问题证明形式化（20万行代码），数学研究迎来分水岭</a></div>
+      </div>
+      <div class="source-tag">IEEE Spectrum · 量子位 · 2026.03.03</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#22c55e">What</h4>
+          <p>AI初创公司Math.Inc的Gauss AI Agent在5天内独立完成了菲尔兹奖得主Viazovska的8维球堆积问题Lean形式化证明（20万行代码），并发现并修复了原论文中的一处排版错误。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#22c55e">How</h4>
+          <p>Gauss是一种推理Agent，能交替使用自然语言推理和形式化推理，可进行文献搜索、调用工具、编写Lean代码、运行编译器验证。这比人类团队15个月的形式化工作速度快约90倍。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#22c55e">Why</h4>
+          <p>形式化证明是数学真理的终极验证方式。AI能自动完成顶级数学成果的形式化，意味着数学研究将系统性地从"人类创造+同行评议"转向"AI验证+人机协作"，大幅加速数学发现速度。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#22c55e">影响与行动</h4>
+          <p>这是AI参与基础科学研究的重要里程碑。密码学、量子纠错码、芯片设计验证等高价值领域将率先受益。关注Math.Inc等AI形式化验证领域的投融资动态，提前布局相关应用。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'startup-math')">💡 创业灵感</button>
+      <div class="startup-card" id="startup-math">
+        <strong>💡 创业灵感</strong>
+        做什么：将AI形式化验证能力商业化——面向量化金融、航空航天、医疗器械软件等对代码正确性要求极高的行业，提供"AI辅助形式化验证即服务"。<br>
+        切入点：金融衍生品定价代码的形式化验证（一个Bug可能导致数亿损失）、智能合约安全审计。<br>
+        为什么现在：AI已验证可处理最顶级的数学证明形式化，将此下沉到工业级代码验证，市场尚未被占领。
+      </div>
+    </div>
+
+    <div class="news-item" style="border-left-color:#22c55e">
+      <div class="news-header">
+        <span class="score-badge">8.5分</span>
+        <div class="news-title"><a href="https://www.qbitai.com/2026/03/383878.html" target="_blank">高通骁龙可穿戴平台至尊版：将20亿参数大模型塞进胸针，补齐个人AI生态最后拼图</a></div>
+      </div>
+      <div class="source-tag">量子位 · 2026.03.04</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#22c55e">What</h4>
+          <p>高通正式发布骁龙可穿戴平台至尊版，可将20亿参数的大语言模型运行在胸针级别的可穿戴设备上，实现真正意义上的本地AI推理，无需云端连接，面向下一代AI眼镜、耳机、手表供应商开放。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#22c55e">How</h4>
+          <p>通过全新神经处理单元架构和极致量化技术，将20亿参数模型的内存占用压缩至可穿戴级别，同时保持可用的推理速度和精度，同日苹果新品AI性能也宣布暴涨8倍，端侧AI双重利好。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#22c55e">Why</h4>
+          <p>端侧AI是解决AI隐私、延迟和网络依赖三大痛点的根本方案。20亿参数已足够完成大多数日常智能任务（对话、翻译、摘要、提醒），此举将使AI无缝融入日常穿戴场景。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#22c55e">影响与行动</h4>
+          <p>可穿戴AI硬件开发者有了更强大的芯片基础。若在做AI应用，考虑优先适配离线/端侧场景。对于硬件创业公司，这是进入AI眼镜/耳机赛道的绝佳技术时机。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'startup-qualcomm')">💡 创业灵感</button>
+      <div class="startup-card" id="startup-qualcomm">
+        <strong>💡 创业灵感</strong>
+        做什么：基于高通新平台打造垂直场景AI可穿戴设备——医护人员专用AI助手胸针（实时记录、总结、提醒）、老年人护理AI伴侣、工业现场语音指令AI徽章。<br>
+        切入点：医疗/护理场景对隐私保护和离线使用要求最高，最能体现端侧AI价值。<br>
+        为什么现在：芯片刚发布，先发者可获得6-12个月的硬件和生态优势窗口期。
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'stock-qualcomm')">📈 股票联动</button>
+      <div class="stock-card" id="stock-qualcomm">
+        <strong>📈 A股强关联标的</strong>
+        <p>歌尔股份(002241) 综合分4.1分🔴</p>
+        <p class="stock-score-item">• Logic(逻辑链): 4/5 - 高通可穿戴芯片发布→AI可穿戴设备量产加速→歌尔作为全球最大可穿戴代工厂直接受益</p>
+        <p class="stock-score-item">• Timing(时效): 4/5 - 平台刚发布，设备订单将在1-2季度落地</p>
+        <p class="stock-score-item">• Certainty(确定性): 4/5 - 产业链逻辑清晰，歌尔客户结构确定</p>
+        <p class="stock-score-item">• Position(地位): 5/5 - 全球可穿戴设备最核心代工厂之一</p>
+        <p class="stock-score-item">• Linkage(关联度): 4/5 - 直接产业链受益</p>
+        <p style="margin-top:8px">投资逻辑：高通新平台发布→AI眼镜/耳机量产节点临近→歌尔订单大概率增长。短期看新品发布节点，中期看AI可穿戴全年出货量。</p>
+      </div>
+    </div>
+
+    <div class="news-item" style="border-left-color:#22c55e">
+      <div class="news-header">
+        <span class="score-badge">8.0分</span>
+        <div class="news-title"><a href="https://huggingface.co/blog/Photoroom/prx-part3" target="_blank">Photoroom开源：仅用24小时、极低成本训练出生产级文本到图像模型（PRX系列第三部）</a></div>
+      </div>
+      <div class="source-tag">HuggingFace Blog · 2026.03.03</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#22c55e">What</h4>
+          <p>图像编辑平台Photoroom发布PRX系列第三部分，展示如何在24小时内、使用极低计算预算训练出高质量文本到图像生成模型，全部代码和训练细节开源，大幅降低中小团队自研图像AI门槛。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#22c55e">How</h4>
+          <p>通过精心设计的数据管道、高效的模型架构选择和分布式训练策略，将通常需要数周和数百万美元的图像模型训练压缩至24小时完成，在生产指标上达到竞争性水平。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#22c55e">Why</h4>
+          <p>大公司的图像AI训练成本护城河正在消失。这项工作将改变图像AI赛道的竞争格局，中小团队现在可以用极低成本训练自己的专属图像模型，不再依赖大厂通用API。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#22c55e">影响与行动</h4>
+          <p>电商、设计、游戏等有定制图像生成需求的场景，现在可以低成本训练领域专属模型。立即阅读Photoroom的开源代码，可作为自有图像模型的起点。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'startup-img')">💡 创业灵感</button>
+      <div class="startup-card" id="startup-img">
+        <strong>💡 创业灵感</strong>
+        做什么：垂直行业图像AI模型训练平台——基于Photoroom开源方案，提供面向电商（商品图）、医疗（影像）、时尚（服装效果图）等垂直场景的一键定制图像生成模型服务。<br>
+        切入点：电商场景ROI最清晰——商品主图AI生成可直接降低摄影成本80%以上。<br>
+        为什么现在：训练成本降至24小时级别，商业可行性大幅提升，竞争者尚未大规模涌入垂直场景。
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== 产品上线 ===== -->
+<div class="section" id="sec-product">
+  <div class="section-toggle" onclick="toggle('sec-product')">
+    <div class="section-header">
+      <span class="section-icon">✨</span>
+      <div>
+        <div class="section-label" style="color:#2dd4bf">PRODUCT</div>
+        <div class="section-title">产品上线</div>
+      </div>
+    </div>
+    <div class="section-right">
+      <span class="count-pill" style="color:#2dd4bf;border-color:rgba(45,212,191,0.4)">5 篇</span>
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="news-item" style="border-left-color:#2dd4bf">
+      <div class="news-header">
+        <span class="score-badge">9.5分</span>
+        <div class="news-title"><a href="https://openai.com/index/gpt-5-3-instant" target="_blank">OpenAI发布GPT-5.3 Instant：更流畅的日常对话，减少过度声明性和不合理假设</a></div>
+      </div>
+      <div class="source-tag">OpenAI Blog · 2026.03.03</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">What</h4>
+          <p>OpenAI正式发布GPT-5.3 Instant，面向日常对话场景优化的新版本，重点解决GPT-5.2-Instant中"过度声明性"和"对用户意图做出不合理假设"两大问题，提升上下文理解和对话连贯性。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">How</h4>
+          <p>通过针对性的RLHF优化，减少不必要的警告、限制和死胡同式回复，让对话更自然流畅。同步发布System Card详细说明安全评估过程，展示对话体验与安全性的平衡方案。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">Why</h4>
+          <p>这反映OpenAI对"模型有用性"的重新定义——之前过于保守的安全倾向导致用户体验下降，GPT-5.3 Instant是对此的修正。与Gemini 3.1 Flash-Lite同日发布，形成正面竞争。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">影响与行动</h4>
+          <p>API用户应尽快测试GPT-5.3 Instant在现有应用中的表现，特别是对话流畅性敏感的客服、教育、助手类应用。与Gemini 3.1 Flash-Lite对比测试是今日必做任务。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'stock-openai')">📈 股票联动</button>
+      <div class="stock-card" id="stock-openai">
+        <strong>📈 A股强关联标的</strong>
+        <p>科大讯飞(002230) 综合分3.2分🟡</p>
+        <p class="stock-score-item">• Logic(逻辑链): 3/5 - GPT持续迭代压力倒逼国内对话AI提速，讯飞星火加速迭代</p>
+        <p class="stock-score-item">• Timing(时效): 3/5 - 竞争压力持续，国内对应产品迭代节奏是关键变量</p>
+        <p class="stock-score-item">• Certainty(确定性): 3/5 - 竞争逻辑清晰但受益程度不确定</p>
+        <p class="stock-score-item">• Position(地位): 4/5 - 国内对话AI最核心上市公司</p>
+        <p class="stock-score-item">• Linkage(关联度): 3/5 - 间接竞争关系</p>
+        <p style="margin-top:8px">投资逻辑：GPT持续迭代推动国内大模型加速商业化，讯飞在教育、政务等垂直场景具备本土化优势，有望在AI应用落地中收获订单。</p>
+      </div>
+    </div>
+
+    <div class="news-item" style="border-left-color:#2dd4bf">
+      <div class="news-header">
+        <span class="score-badge">9.0分</span>
+        <div class="news-title"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-flash-lite/" target="_blank">Google发布Gemini 3.1 Flash-Lite：Gemini 3系列速度最快、成本最低的模型，主打大规模智能应用</a></div>
+      </div>
+      <div class="source-tag">Google AI Blog · DeepMind Blog · 2026.03.03</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">What</h4>
+          <p>Google正式发布Gemini 3.1 Flash-Lite，定位Gemini 3系列中速度最快、成本最低的模型，主打大规模智能应用场景（高并发、低延迟），是企业级AI基础设施的主力选型。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">How</h4>
+          <p>通过知识蒸馏和模型压缩从Gemini 3.1 Pro蒸馏而来，在保持Gemini 3系列核心能力（多模态、长上下文）的同时，将推理成本和延迟降至极低水平。通过Google AI Studio免费提供试用。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">Why</h4>
+          <p>Google的策略是为不同价格/性能需求的用户提供完整模型矩阵。Flash-Lite填补了"高性能但成本可控"的市场空白，与OpenAI的GPT-5.3 Instant直接竞争，进一步压低整个行业的API调用成本。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">影响与行动</h4>
+          <p>开发者现在有了OpenAI和Google两款最新轻量模型可对比测试。Gemini Flash-Lite通过Google AI Studio免费试用，建议今日进行Benchmark对比，选择最适合自身应用场景的模型。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'startup-gemini')">💡 创业灵感</button>
+      <div class="startup-card" id="startup-gemini">
+        <strong>💡 创业灵感</strong>
+        做什么：多模型路由与成本优化中间件——随着GPT-5.3 Instant和Gemini Flash-Lite同日发布，企业需要智能路由层，根据任务复杂度自动选择最经济模型，预计可降低企业AI调用成本40-60%。<br>
+        切入点：针对每月AI API支出超过1万美元的企业，提供即接即用的成本优化SaaS。<br>
+        为什么现在：模型选择复杂度正在指数级增长，没有专业工具的企业都在为此付出不必要成本。
+      </div>
+    </div>
+
+    <div class="news-item" style="border-left-color:#2dd4bf">
+      <div class="news-header">
+        <span class="score-badge">8.5分</span>
+        <div class="news-title"><a href="https://www.qbitai.com/2026/03/383367.html" target="_blank">Claude Code（龙虾）GitHub Stars达25.2万登顶，超越React和Linux，新增飞书表格技能</a></div>
+      </div>
+      <div class="source-tag">量子位 · 2026.03.03</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">What</h4>
+          <p>Anthropic的终端编程AI代理Claude Code（昵称"龙虾"）GitHub Stars突破25.2万，超越React框架（约22万）和Linux内核（约19万），成为史上最受关注的开源项目之一，同时新增飞书表格深度技能支持。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">How</h4>
+          <p>Claude Code通过工具调用接口支持飞书表格读写操作，让AI Agent可直接操纵企业常用协作工具。社区贡献者持续添加各类工具插件，生态持续扩张。Claude Code已达到$10亿年化收入里程碑。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">Why</h4>
+          <p>GitHub Stars超越React标志着AI编程工具已进入与主流开发基础设施同等重要的地位。飞书支持对中国开发者是重大利好，表明Anthropic正积极拥抱中文企业软件生态。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">影响与行动</h4>
+          <p>若还未尝试Claude Code，今天是最佳时机。飞书用户现在可直接在Claude Code中调用飞书表格，大幅提升数据处理效率。参考Anthropic官方最佳实践（5并行Agent+CLAUDE.md+Opus 4.5）提升生产力。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'startup-claude')">💡 创业灵感</button>
+      <div class="startup-card" id="startup-claude">
+        <strong>💡 创业灵感</strong>
+        做什么：面向中国企业协作工具（钉钉/企微/飞书）的AI编程代理插件市场——深度集成国内企业SaaS生态，提供一站式"AI编程+企业数据操作"能力。<br>
+        切入点：服务在飞书/钉钉深度运营的中国科技公司，让工程师直接用自然语言操作内部数据系统。<br>
+        为什么现在：Claude Code刚支持飞书验证了方向，国内深度集成版本存在本土化机会窗口。
+      </div>
+    </div>
+
+    <div class="news-item" style="border-left-color:#2dd4bf">
+      <div class="news-header">
+        <span class="score-badge">8.5分</span>
+        <div class="news-title"><a href="https://www.qbitai.com/2026/03/383902.html" target="_blank">苹果2026年春季新品发布：AI性能暴涨8倍，新芯片瞄准本地大模型运行，8499元起</a></div>
+      </div>
+      <div class="source-tag">量子位 · 2026.03.04</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">What</h4>
+          <p>苹果发布2026年春季新品，搭载新一代芯片，AI相关性能（神经引擎）较上代暴涨8倍，售价从8499元起。新芯片将支持更大参数的本地模型运行，大幅提升Apple Intelligence的边界。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">How</h4>
+          <p>苹果新芯片通过扩大神经引擎规模、提升内存带宽和引入专用AI计算单元，将端侧AI处理能力提升至新高度。配合iOS系统级AI集成，为第三方应用提供强大的本地AI推理能力。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">Why</h4>
+          <p>苹果+高通双双发布最强端侧AI芯片，标志着2026年成为"端侧AI元年"。数十亿苹果设备将在未来12-18个月内拥有运行生产级AI模型的能力，这将为iOS生态的AI原生应用带来爆发性机会。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">影响与行动</h4>
+          <p>iOS开发者现在应将端侧AI能力列入产品路线图。优先考虑健康、创意、隐私敏感类应用——这些场景最能体现本地AI价值。尽快获取开发者文档，先行者将享有App Store自然流量红利。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'stock-apple')">📈 股票联动</button>
+      <div class="stock-card" id="stock-apple">
+        <strong>📈 A股强关联标的</strong>
+        <p>立讯精密(002475) 综合分4.3分🔴</p>
+        <p class="stock-score-item">• Logic(逻辑链): 5/5 - 苹果春季新品发布→供应链备货→立讯作为苹果最重要组装商直接受益</p>
+        <p class="stock-score-item">• Timing(时效): 4/5 - 发布节点明确，订单即将落地</p>
+        <p class="stock-score-item">• Certainty(确定性): 4/5 - 供应链关系稳定，确定性高</p>
+        <p class="stock-score-item">• Position(地位): 5/5 - 苹果最核心组装供应商</p>
+        <p class="stock-score-item">• Linkage(关联度): 4/5 - 直接产业链</p>
+        <p style="margin-top:8px">投资逻辑：苹果春季新品发布→供应链订单兑现→立讯营收增长。AI芯片大幅性能提升可能推动换机需求，带动全年出货量超预期。短期关注出货节奏，中期看AI功能驱动的换机周期。</p>
+      </div>
+    </div>
+
+    <div class="news-item" style="border-left-color:#2dd4bf">
+      <div class="news-header">
+        <span class="score-badge">8.0分</span>
+        <div class="news-title"><a href="https://www.news.cn/tech/20260303/1a0824e7d8124a1bb6713848ce22933c/c.html" target="_blank">AI眼镜双雄同日亮相：阿里千问AI眼镜（40g/2899元）中国正式发售，德国电信+ElevenLabs推出网络级AI语音助手</a></div>
+      </div>
+      <div class="source-tag">新华网 · Wired · 2026.03.03</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">What</h4>
+          <p>阿里千问AI眼镜（G1系列，2899元起）在中国正式发售，重量仅40g，支持高清拍摄、AI翻译、会议记录，并将接入千问App实现点外卖、订酒店等"办事"功能。同日德国电信与ElevenLabs合作，在通话中直接集成AI助手，无需任何App。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">How</h4>
+          <p>千问AI眼镜搭载最新大模型，通过BLE连接手机调用云端AI能力，首批"办事"功能3月底向用户开放。德国电信方案在运营商网络层直接集成AI，用户说出唤醒词即可激活，无摩擦接入。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">Why</h4>
+          <p>AI从屏幕走向耳朵和眼睛是人机交互的根本转变。千问眼镜的"办事"功能定位体现了更清晰的商业化思路；德国电信的"无App"模式破解了AI助手最大的采用摩擦——安装和注册门槛。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#2dd4bf">影响与行动</h4>
+          <p>AI眼镜市场竞争正式打响。开发者应关注阿里千问AI眼镜开放平台接口，提前布局"杀手级应用"。运营商级AI集成（德国电信模式）将成为全球运营商新方向，关注中国运营商类似布局。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'startup-glasses')">💡 创业灵感</button>
+      <div class="startup-card" id="startup-glasses">
+        <strong>💡 创业灵感</strong>
+        做什么：AI眼镜垂直场景应用开发——现在是初代iPhone阶段，最先找到"杀手级应用"的开发者将获得先发红利。优先切入导游/旅游（实景AI讲解）、餐饮点菜（菜单识别推荐）、老年人辅助（实时字幕+紧急联系）三个场景。<br>
+        切入点：旅游场景用户支付意愿强、场景清晰，且需要AI眼镜的实时视觉+语音双模态能力。<br>
+        为什么现在：千问AI眼镜刚发售，开放平台即将开放，最佳窗口期只有3-6个月。
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== 教育资讯 ===== -->
+<div class="section" id="sec-education">
+  <div class="section-toggle" onclick="toggle('sec-education')">
+    <div class="section-header">
+      <span class="section-icon">🎓</span>
+      <div>
+        <div class="section-label" style="color:#38bdf8">EDUCATION</div>
+        <div class="section-title">教育资讯</div>
+      </div>
+    </div>
+    <div class="section-right">
+      <span class="count-pill" style="color:#38bdf8;border-color:rgba(56,189,248,0.4)">1 篇</span>
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="news-item" style="border-left-color:#38bdf8">
+      <div class="news-header">
+        <span class="score-badge">8.0分</span>
+        <div class="news-title"><a href="https://venturebeat.com/ai/anthropic-claude-code-creator-workflow/" target="_blank">Claude Code创造者公开终极工作流：5个并行Agent、专用Opus 4.5、用CLAUDE.md记录每个错误</a></div>
+      </div>
+      <div class="source-tag">VentureBeat · 2026.03.03</div>
+      <div class="fact-grid">
+        <div class="fact-col">
+          <h4 style="color:#38bdf8">What</h4>
+          <p>Claude Code创造者Boris Cherny公开完整工作流：同时运行5个Claude终端进程+5-10个网页版Claude，专用Opus 4.5最强模型，用CLAUDE.md持续记录所有错误改进AI行为，通过/commit-push-pr命令一键自动化版本控制。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#38bdf8">How</h4>
+          <p>核心是"Fleet Commander模式"：人作为指挥官并行管理多个AI进程，每进程负责不同任务（测试、重构、文档、新功能）。通过系统通知感知哪个Agent需要干预，最小化等待时间，最大化并行度。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#38bdf8">Why</h4>
+          <p>这份实践验证了Anthropic总裁"用更少人力做更多事"的战略方向。Claude Code已达$10亿年化收入里程碑，Cherny的工作流揭示了支撑这一成就的具体方法论，是目前最权威的AI编程最佳实践。</p>
+        </div>
+        <div class="fact-col">
+          <h4 style="color:#38bdf8">影响与行动</h4>
+          <p>立即将CLAUDE.md实践引入你的项目：建立错误知识库让AI持续自我改进。尝试并行Agent工作流以提升个人产能。这种"1人指挥5+AI进程"的模式将成为未来工程师的标准工作方式。</p>
+        </div>
+      </div>
+      <button class="expand-btn" onclick="toggleCard(this,'startup-workflow')">💡 创业灵感</button>
+      <div class="startup-card" id="startup-workflow">
+        <strong>💡 创业灵感</strong>
+        做什么：AI工作流编排与团队知识沉淀平台——将CLAUDE.md模式产品化，帮助团队将AI的错误和最佳实践自动沉淀为结构化知识库，实现"AI越用越聪明"的团队级效果。<br>
+        切入点：服务10-50人的AI-native团队，提供AI行为一致性管理和最佳实践共享功能。<br>
+        为什么现在：越来越多团队采用AI编程工具，但缺乏团队级的AI行为管理方案，这是一个清晰的痛点。
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- ===== 底部统计卡片 ===== -->
+<div class="stats-footer">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">11</div>
+      <div class="stat-label">精选篇数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">信源数量</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">6</div>
+      <div class="stat-label">核心板块</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">8</div>
+      <div class="stat-label">股票标的</div>
+    </div>
+  </div>
+  <div class="footer-credit">Generated by AI洋同学实验室 · AI Daily Intelligence</div>
+</div>
+
+<script>
+function toggle(id) {
+  const sec = document.getElementById(id);
+  sec.classList.toggle('open');
+}
+function toggleCard(btn, cardId) {
+  const card = document.getElementById(cardId);
+  if (card.classList.contains('show')) {
+    card.classList.remove('show');
+    btn.style.color = '';
+  } else {
+    card.classList.add('show');
+    btn.style.color = '#fff';
+  }
+}
+</script>
+</body>
+</html>
